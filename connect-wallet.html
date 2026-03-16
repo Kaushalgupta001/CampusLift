@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Wallet – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+      <span class="logo-slogan">Lift campus dreams</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="page-connect-wallet">
+    <div class="wallet-card">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="CampusLift" class="logo-img" />
+        <span class="logo-text">CampusLift</span>
+      </a>
+      <h1 class="wallet-title">Connect your wallet</h1>
+      <p class="wallet-subtitle">Choose a wallet to sign in and interact with campaigns on Algorand.</p>
+
+      <div class="wallet-options">
+        <button type="button" class="wallet-option" data-wallet="pera">
+          <span class="wallet-icon">🦎</span>
+          <span>Pera Algorand Wallet</span>
+        </button>
+        <button type="button" class="wallet-option" data-wallet="myalgo">
+          <span class="wallet-icon">🔐</span>
+          <span>MyAlgo Connect</span>
+        </button>
+        <button type="button" class="wallet-option" data-wallet="defly">
+          <span class="wallet-icon">📱</span>
+          <span>Defly Wallet</span>
+        </button>
+      </div>
+
+      <a href="sign-in.html" class="wallet-back">← Back to sign in</a>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="wallet.js"></script>
+  <script src="saathi.js"></script>
+  <script>
+    document.querySelectorAll('.wallet-option').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var wallet = this.getAttribute('data-wallet');
+        // In production: integrate Algorand wallet adapter (Pera, etc.)
+        alert('Wallet connection would open here. Integrate Pera Wallet / Algorand SDK for production.');
+        window.location.href = 'dashboard.html';
+      });
+    });
+  </script>
+</body>
+</html>

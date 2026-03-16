@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-bg"></div>
+  <header class="site-header site-header-transparent">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <div class="auth-nav" id="auth-nav"></div>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="page-sign-in">
+    <div class="sign-in-card auth-card">
+      <a href="index.html" class="logo sign-in-logo">
+        <img src="logo.png" alt="CampusLift" class="logo-img" />
+        <span class="logo-text">CampusLift</span>
+      </a>
+      <h1 class="sign-in-title">Sign in to CampusLift</h1>
+      <p class="sign-in-subtitle">Use your email or connect your wallet to access your account.</p>
+
+      <div class="demo-credentials">
+        <p class="demo-credentials-title">Demo login</p>
+        <p class="demo-credentials-row"><strong>Email:</strong> <code>example@email.com</code></p>
+        <p class="demo-credentials-row"><strong>Password:</strong> <code>password123</code></p>
+        <button type="button" class="btn btn-demo" id="try-demo-btn">Use demo credentials</button>
+      </div>
+
+      <form id="sign-in-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="sign-in-actions">
+          <button type="submit" class="btn btn-primary">Sign in</button>
+          <div class="divider">or continue with</div>
+          <a href="connect-wallet.html" class="btn btn-wallet">Connect Wallet</a>
+        </div>
+      </form>
+
+      <p class="sign-in-footer">
+        Don’t have an account? <a href="sign-up.html">Create account</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="saathi.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('sign-in-form');
+      var emailInput = document.getElementById('email');
+      var passwordInput = document.getElementById('password');
+      var tryDemoBtn = document.getElementById('try-demo-btn');
+
+      var DEMO_EMAIL = 'example@email.com';
+      var DEMO_PASSWORD = 'password123';
+
+      function setUserAndRedirect(email, name) {
+        try {
+          localStorage.setItem('campuslift-user', JSON.stringify({ email: email, name: name || email }));
+        } catch (e) {}
+        window.location.href = 'dashboard.html';
+      }
+
+      tryDemoBtn.addEventListener('click', function() {
+        emailInput.value = DEMO_EMAIL;
+        passwordInput.value = DEMO_PASSWORD;
+        setUserAndRedirect(DEMO_EMAIL, 'Demo User');
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var email = emailInput.value.trim();
+        var password = passwordInput.value;
+        if (!email) {
+          alert('Please enter your email.');
+          return;
+        }
+        if (!password || password.length < 6) {
+          alert('Please enter a password (at least 6 characters).');
+          return;
+        }
+        setUserAndRedirect(email, email.split('@')[0]);
+      });
+    })();
+  </script>
+</body>
+</html>

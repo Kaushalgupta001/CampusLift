@@ -1,0 +1,15 @@
+{
+  "name": "campuslift",
+  "version": "1.0.0",
+  "description": "Algorand crowdfunding platform",
+  "scripts": {
+    "build:wallet": "node build-wallet.js"
+  },
+  "dependencies": {
+    "@perawallet/connect": "^1.5.1",
+    "algosdk": "^3.5.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.0"
+  }
+}

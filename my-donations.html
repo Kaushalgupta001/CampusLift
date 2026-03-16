@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Donations – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+      <span class="logo-slogan">Lift campus dreams</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <div class="auth-nav" id="auth-nav"></div>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="section my-donations-page">
+    <h1 class="section-title">My <span class="accent-purple">Donations</span></h1>
+    <p class="section-subtitle">A history of your contributions to campus campaigns.</p>
+
+    <div id="my-donations-guest" class="my-donations-guest" style="display: none;">
+      <div class="glossy-card my-donations-card">
+        <p>Sign in to see your donations.</p>
+        <a href="sign-in.html" class="btn btn-primary">Sign In</a>
+      </div>
+    </div>
+
+    <div id="my-donations-list-wrap" style="display: none;">
+      <div class="my-donations-summary" id="my-donations-summary"></div>
+      <ul class="my-donations-list" id="my-donations-list"></ul>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="saathi.js"></script>
+  <script>
+    (function () {
+      var guestEl = document.getElementById('my-donations-guest');
+      var listWrap = document.getElementById('my-donations-list-wrap');
+      var listEl = document.getElementById('my-donations-list');
+      var summaryEl = document.getElementById('my-donations-summary');
+      var user = null;
+      try { user = JSON.parse(localStorage.getItem('campuslift-user') || 'null'); } catch (e) {}
+      if (!user) {
+        guestEl.style.display = 'block';
+        return;
+      }
+      var donations = [];
+      try { donations = JSON.parse(localStorage.getItem('campuslift-donations') || '[]'); } catch (e) {}
+      listWrap.style.display = 'block';
+      var total = 0;
+      donations.forEach(function (d) { total += Number(d.amount) || 0; });
+      summaryEl.textContent = 'Total donated: $' + total.toLocaleString();
+      if (donations.length === 0) {
+        listEl.innerHTML = '<li class="my-donations-empty">No donations yet. <a href="explore.html">Explore campaigns</a> to contribute.</li>';
+      } else {
+        donations.forEach(function (d) {
+          var li = document.createElement('li');
+          li.className = 'my-donations-item glossy-card';
+          var date = d.date ? new Date(d.date).toLocaleDateString() : '—';
+          li.innerHTML =
+            '<a href="campaign.html?id=' + encodeURIComponent(d.campaignId) + '" class="my-donations-item-title">' + (d.campaignTitle || 'Campaign') + '</a>' +
+            '<div class="my-donations-item-meta">' +
+              '<span class="my-donations-item-amount">$' + Number(d.amount).toLocaleString() + '</span>' +
+              '<span class="my-donations-item-date">' + date + '</span>' +
+            '</div>';
+          listEl.appendChild(li);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

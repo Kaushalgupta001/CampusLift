@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+      <span class="logo-slogan">Lift campus dreams</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: 3rem;">
+    <h1 class="section-title">Dashboard</h1>
+    <p class="section-subtitle">Manage your campaigns and contributions. Sign in or connect a wallet to see your activity.</p>
+
+    <div id="wallet-status-card" class="wallet-status-card" style="display: none;">
+      <h3 class="wallet-status-card-title">Wallet Status</h3>
+      <div class="wallet-status-card-row">
+        <span class="wallet-status-card-label">Status</span>
+        <span class="wallet-status-card-value wallet-status-card-connected">
+          <span class="wallet-status-dot"></span> Connected
+        </span>
+      </div>
+      <div class="wallet-status-card-row">
+        <span class="wallet-status-card-label">Address</span>
+        <span class="wallet-status-card-value wallet-status-card-address" id="wallet-card-address">—</span>
+      </div>
+      <div class="wallet-status-card-row">
+        <span class="wallet-status-card-label">Network</span>
+        <span class="wallet-status-card-value">Algorand TestNet</span>
+      </div>
+    </div>
+
+    <div class="cards" style="max-width: 640px; margin: 0 auto;">
+      <article class="card">
+        <div class="card-icon card-icon-purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3 class="card-title">My Campaigns</h3>
+        <p class="card-desc">Create and manage your crowdfunding campaigns. Track progress and disbursements on-chain.</p>
+        <a href="create-campaign.html" class="btn btn-primary" style="margin-top: 1rem;">Create Campaign</a>
+      </article>
+      <article class="card">
+        <div class="card-icon card-icon-purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3 class="card-title">My Contributions</h3>
+        <p class="card-desc">View all projects you’ve backed. Every contribution is recorded on the Algorand blockchain.</p>
+        <a href="explore.html" class="btn btn-wallet" style="margin-top: 1rem;">Explore Campaigns</a>
+      </article>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="saathi.js"></script>
+</body>
+</html>

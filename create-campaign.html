@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Campaign – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+      <span class="logo-slogan">Lift campus dreams</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <div class="auth-nav" id="auth-nav"></div>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="section create-campaign-page">
+    <h1 class="section-title">Create <span class="accent-purple">Campaign</span></h1>
+    <p class="section-subtitle">Launch your project with transparent, on-chain funding. You’ll need to sign in or connect your wallet first.</p>
+
+    <div class="create-campaign-card">
+      <form id="create-campaign-form" class="create-form">
+        <div class="form-group">
+          <label for="campaign-title">Campaign title</label>
+          <input type="text" id="campaign-title" placeholder="e.g. Campus Robotics Lab Upgrade" required />
+        </div>
+        <div class="form-group">
+          <label for="campaign-desc">Description</label>
+          <textarea id="campaign-desc" rows="4" placeholder="Describe your project, goals, and how funds will be used..." required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="campaign-goal">Funding goal (USD)</label>
+            <input type="number" id="campaign-goal" placeholder="10000" min="100" required />
+          </div>
+          <div class="form-group">
+            <label for="campaign-deadline">End date</label>
+            <input type="date" id="campaign-deadline" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="campaign-image">Cover image URL</label>
+          <input type="url" id="campaign-image" placeholder="https://..." />
+        </div>
+        <div class="create-form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Launch campaign</button>
+          <a href="explore.html" class="btn btn-wallet btn-lg">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="campaigns.js"></script>
+  <script src="saathi.js"></script>
+  <script>
+    document.getElementById('create-campaign-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var title = document.getElementById('campaign-title').value.trim();
+      var desc = document.getElementById('campaign-desc').value.trim();
+      var goal = parseInt(document.getElementById('campaign-goal').value, 10);
+      var deadline = document.getElementById('campaign-deadline').value;
+      var imageUrl = document.getElementById('campaign-image').value.trim();
+      if (!title) { alert('Please enter a campaign title.'); return; }
+      if (!desc) { alert('Please enter a description.'); return; }
+      if (isNaN(goal) || goal < 100) { alert('Goal must be at least $100.'); return; }
+      var user = null;
+      try { user = JSON.parse(localStorage.getItem('campuslift-user') || 'null'); } catch (err) {}
+      var creatorName = (user && user.name) ? user.name : 'Anonymous';
+      if (!window.CampusLiftCampaigns) { alert('Error loading campaigns.'); return; }
+      window.CampusLiftCampaigns.addCampaign({
+        title: title,
+        description: desc,
+        goal: goal,
+        raised: 0,
+        creatorName: creatorName,
+        imageUrl: imageUrl || undefined,
+        deadline: deadline || undefined
+      });
+      window.location.href = 'explore.html';
+    });
+  </script>
+</body>
+</html>

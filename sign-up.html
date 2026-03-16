@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-bg"></div>
+  <header class="site-header site-header-transparent">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="page-sign-in">
+    <div class="sign-in-card auth-card">
+      <a href="index.html" class="logo sign-in-logo">
+        <img src="logo.png" alt="CampusLift" class="logo-img" />
+        <span class="logo-text">CampusLift</span>
+      </a>
+      <h1 class="sign-in-title">Create your account</h1>
+      <p class="sign-in-subtitle">Join CampusLift to launch or back campus campaigns with transparent, on-chain funding.</p>
+
+      <div class="demo-credentials">
+        <p class="demo-credentials-title">Demo account (for sign in)</p>
+        <p class="demo-credentials-row"><strong>Email:</strong> <code>example@email.com</code></p>
+        <p class="demo-credentials-row"><strong>Password:</strong> <code>password123</code></p>
+        <a href="sign-in.html" class="btn btn-demo">I have an account – Sign in</a>
+      </div>
+
+      <form id="sign-up-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@university.edu" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" />
+        </div>
+        <div class="sign-in-actions">
+          <button type="submit" class="btn btn-primary">Create account</button>
+          <div class="divider">or</div>
+          <a href="connect-wallet.html" class="btn btn-wallet">Connect Wallet instead</a>
+        </div>
+      </form>
+
+      <p class="sign-in-footer">
+        Already have an account? <a href="sign-in.html">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="saathi.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('sign-up-form');
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      var passwordInput = document.getElementById('password');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var password = passwordInput.value;
+        if (!name) {
+          alert('Please enter your name.');
+          return;
+        }
+        if (!email) {
+          alert('Please enter a valid email.');
+          return;
+        }
+        if (!password || password.length < 6) {
+          alert('Please enter a password (at least 6 characters).');
+          return;
+        }
+        try {
+          localStorage.setItem('campuslift-user', JSON.stringify({ email: email, name: name }));
+        } catch (err) {}
+        window.location.href = 'dashboard.html';
+      });
+    })();
+  </script>
+</body>
+</html>

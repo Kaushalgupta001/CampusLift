@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+      <span class="logo-slogan">Lift campus dreams</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <div class="auth-nav" id="auth-nav"></div>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="campaign-details-page" id="campaign-main">
+    <div class="campaign-details-loading" id="campaign-loading">Loading campaign…</div>
+    <div class="campaign-details-content" id="campaign-content" style="display: none;">
+      <a href="explore.html" class="campaign-back">← Back to Explore</a>
+      <article class="campaign-details-card glossy-card">
+        <div class="campaign-details-hero">
+          <img id="campaign-image" src="" alt="" class="campaign-details-image" />
+          <span class="campaign-details-tag" id="campaign-tag">Active</span>
+        </div>
+        <div class="campaign-details-body">
+          <h1 class="campaign-details-title" id="campaign-title"></h1>
+          <p class="campaign-details-creator">By <span id="campaign-creator"></span></p>
+          <p class="campaign-details-desc" id="campaign-desc"></p>
+
+          <div class="campaign-details-stats">
+            <div class="campaign-detail-stat">
+              <span class="campaign-detail-stat-label">Goal</span>
+              <span class="campaign-detail-stat-value" id="stat-goal"></span>
+            </div>
+            <div class="campaign-detail-stat">
+              <span class="campaign-detail-stat-label">Raised</span>
+              <span class="campaign-detail-stat-value campaign-detail-stat-raised" id="stat-raised"></span>
+            </div>
+            <div class="campaign-detail-stat">
+              <span class="campaign-detail-stat-label">Remaining</span>
+              <span class="campaign-detail-stat-value" id="stat-remaining"></span>
+            </div>
+          </div>
+
+          <div class="campaign-details-progress">
+            <div class="campaign-details-progress-bar">
+              <div class="campaign-details-progress-fill" id="campaign-progress-fill"></div>
+            </div>
+            <span class="campaign-details-progress-pct" id="campaign-progress-pct"></span>
+          </div>
+
+          <div class="campaign-details-allocation" id="campaign-allocation-wrap" style="display: none;">
+            <h3 class="campaign-details-allocation-title">Fund Allocation</h3>
+            <div class="campaign-details-allocation-list" id="campaign-allocation-list"></div>
+          </div>
+
+          <div class="campaign-details-actions">
+            <button type="button" class="btn btn-primary btn-donate" id="btn-donate">Donate</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="campaign-details-notfound" id="campaign-notfound" style="display: none;">
+      <p>Campaign not found.</p>
+      <a href="explore.html" class="btn btn-primary">Back to Explore</a>
+    </div>
+  </main>
+
+  <!-- Donate modal -->
+  <div class="donate-modal" id="donate-modal" aria-hidden="true">
+    <div class="donate-modal-backdrop"></div>
+    <div class="donate-modal-box glossy-card">
+      <h3 class="donate-modal-title">Donate to this campaign</h3>
+      <p class="donate-modal-note">Connect your wallet first. Payment is sent on Algorand TestNet.</p>
+      <p id="donate-modal-error" class="donate-modal-error" style="display:none"></p>
+      <div class="form-group">
+        <label for="donate-amount">Amount (ALGO)</label>
+        <input type="number" id="donate-amount" min="0.1" step="0.1" value="1" />
+      </div>
+      <div class="donate-modal-actions">
+        <button type="button" class="btn btn-primary" id="donate-confirm">Confirm</button>
+        <button type="button" class="btn btn-wallet" id="donate-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="campaigns.js"></script>
+  <script src="campaign-details.js"></script>
+  <script src="saathi.js"></script>
+</body>
+</html>

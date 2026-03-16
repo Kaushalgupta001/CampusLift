@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transparency Dashboard – CampusLift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="CampusLift" class="logo-img" />
+      <span class="logo-text">CampusLift</span>
+      <span class="logo-slogan">Lift campus dreams</span>
+    </a>
+    <nav class="nav-links">
+      <a href="explore.html">Explore</a>
+      <a href="create-campaign.html">Create Campaign</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="transparency.html">Transparency</a>
+    </nav>
+    <div class="header-actions">
+      <div class="auth-nav" id="auth-nav"></div>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-primary btn-wallet-connect">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="transparency-page">
+    <div class="transparency-header">
+      <h1 class="transparency-title">Transparency Dashboard</h1>
+      <p class="transparency-subtitle">On-chain fund overview and allocation. Updates in real time as donations are received.</p>
+    </div>
+
+    <!-- Fund Overview -->
+    <section class="transparency-card fund-overview">
+      <h2 class="transparency-card-title">Fund Overview</h2>
+      <div class="fund-stats">
+        <div class="fund-stat">
+          <span class="fund-stat-label">Total Goal</span>
+          <span class="fund-stat-value" id="total-goal">$35,000</span>
+        </div>
+        <div class="fund-stat">
+          <span class="fund-stat-label">Total Raised</span>
+          <span class="fund-stat-value fund-stat-raised" id="total-raised">$0</span>
+        </div>
+        <div class="fund-stat">
+          <span class="fund-stat-label">Remaining</span>
+          <span class="fund-stat-value" id="remaining">$35,000</span>
+        </div>
+      </div>
+      <div class="fund-progress-wrap">
+        <div class="fund-progress-bar">
+          <div class="fund-progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <span class="fund-progress-label" id="progress-percent">0%</span>
+      </div>
+    </section>
+
+    <!-- Fund Allocation -->
+    <section class="transparency-card fund-allocation">
+      <h2 class="transparency-card-title">Fund Allocation</h2>
+      <p class="transparency-card-desc">How raised funds are allocated across categories.</p>
+      <div class="allocation-layout">
+        <div class="allocation-chart-wrap">
+          <canvas id="allocation-chart" aria-label="Fund allocation donut chart"></canvas>
+        </div>
+        <div class="allocation-list">
+          <div class="allocation-item" data-category="infrastructure">
+            <div class="allocation-item-header">
+              <span class="allocation-item-name">Infrastructure</span>
+              <span class="allocation-item-pct" id="pct-infrastructure">40%</span>
+            </div>
+            <div class="allocation-item-bar"><span class="allocation-item-fill" id="fill-infrastructure" style="width: 40%"></span></div>
+          </div>
+          <div class="allocation-item" data-category="equipment">
+            <div class="allocation-item-header">
+              <span class="allocation-item-name">Equipment</span>
+              <span class="allocation-item-pct" id="pct-equipment">30%</span>
+            </div>
+            <div class="allocation-item-bar"><span class="allocation-item-fill" id="fill-equipment" style="width: 30%"></span></div>
+          </div>
+          <div class="allocation-item" data-category="events">
+            <div class="allocation-item-header">
+              <span class="allocation-item-name">Events</span>
+              <span class="allocation-item-pct" id="pct-events">20%</span>
+            </div>
+            <div class="allocation-item-bar"><span class="allocation-item-fill" id="fill-events" style="width: 20%"></span></div>
+          </div>
+          <div class="allocation-item" data-category="miscellaneous">
+            <div class="allocation-item-header">
+              <span class="allocation-item-name">Miscellaneous</span>
+              <span class="allocation-item-pct" id="pct-miscellaneous">10%</span>
+            </div>
+            <div class="allocation-item-bar"><span class="allocation-item-fill" id="fill-miscellaneous" style="width: 10%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo: Simulate donation -->
+    <section class="transparency-card demo-donation">
+      <h2 class="transparency-card-title">Simulate Donation</h2>
+      <p class="transparency-card-desc">Add a donation to see total raised and progress update in real time.</p>
+      <div class="demo-donation-form">
+        <label for="donation-amount" class="demo-donation-label">Amount ($)</label>
+        <div class="demo-donation-row">
+          <input type="number" id="donation-amount" class="demo-donation-input" value="500" min="1" max="35000" step="1" />
+          <button type="button" class="btn btn-primary" id="donate-btn">Add Donation</button>
+        </div>
+        <p class="demo-donation-hint">Total raised and the chart above will update automatically.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="walletService.bundle.js"></script>
+  <script src="script.js"></script>
+  <script src="wallet.js"></script>
+  <script src="auth.js"></script>
+  <script src="transparency.js"></script>
+  <script src="saathi.js"></script>
+</body>
+</html>
